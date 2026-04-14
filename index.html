@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOA | Ecossistema Cognitivo de Acessibilidade</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+  <div id="app">
+    <section id="login-screen" class="screen active" aria-labelledby="login-title">
+      <div class="login-card">
+        <div>
+          <span class="badge">Protótipo interno</span>
+          <h1 id="login-title">ECOA</h1>
+          <p class="subtitle">Ecossistema Cognitivo de Acessibilidade</p>
+          <p>
+            Solução interna para centralizar demandas de acessibilidade, orientar colaboradores e gerar inteligência organizacional.
+          </p>
+        </div>
+
+        <form id="login-form" class="stack" aria-describedby="login-help">
+          <label>
+            E-mail corporativo
+            <input type="email" id="email" placeholder="nome@petrobras.com.br" required />
+          </label>
+
+          <label>
+            Senha corporativa
+            <input type="password" id="password" placeholder="••••••••" required />
+          </label>
+
+          <p id="login-help" class="muted">
+            Neste protótipo, qualquer e-mail corporativo e senha com 4+ caracteres permitem acesso.
+          </p>
+
+          <div class="row gap">
+            <button type="submit" class="primary">Entrar no ecossistema</button>
+            <button type="button" class="secondary" id="demo-fill">Preencher demo</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="screen" aria-hidden="true">
+      <header class="topbar">
+        <div>
+          <h2>ECOA</h2>
+          <p class="muted small">IA interna de acessibilidade e inclusão</p>
+        </div>
+
+        <div class="top-actions">
+          <button id="toggle-contrast" class="secondary">Alto contraste</button>
+          <button id="toggle-font" class="secondary">Fonte +</button>
+          <button id="logout" class="secondary">Sair</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar" aria-label="Menu principal">
+          <button class="nav-btn active" data-tab="home">Visão geral</button>
+          <button class="nav-btn" data-tab="assistant">IA de apoio</button>
+          <button class="nav-btn" data-tab="requests">Nova solicitação</button>
+          <button class="nav-btn" data-tab="knowledge">Demandas já resolvidas</button>
+          <button class="nav-btn" data-tab="reports">Painel gerencial</button>
+          <button class="nav-btn" data-tab="profile">Meu perfil</button>
+        </aside>
+
+        <main id="main-content" class="content">
+          <section class="tab active" id="tab-home">
+            <div class="hero">
+              <div>
+                <span class="badge success">Login corporativo reconhecido</span>
+                <h3>Bem-vindo(a), <span id="user-name">Colaborador(a)</span></h3>
+                <p id="welcome-message">
+                  Suas preferências de acessibilidade foram carregadas para personalizar o atendimento.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid three">
+              <article class="card">
+                <h4>Demandas abertas</h4>
+                <p class="metric">14</p>
+                <p class="muted">Triagem automatizada por RH, TI, Saúde e Infraestrutura.</p>
+              </article>
+              <article class="card">
+                <h4>Tempo médio de resposta</h4>
+                <p class="metric">2h 18m</p>
+                <p class="muted">Redução de retrabalho por centralização das informações.</p>
+              </article>
+              <article class="card">
+                <h4>Resolutividade</h4>
+                <p class="metric">87%</p>
+                <p class="muted">Casos solucionados pela IA ou com encaminhamento assertivo.</p>
+              </article>
+            </div>
+
+            <div class="grid two">
+              <article class="card highlight">
+                <h4>Necessidades detectadas no seu perfil</h4>
+                <ul id="needs-list" class="tag-list"></ul>
+              </article>
+              <article class="card">
+                <h4>Próximas ações recomendadas</h4>
+                <ul>
+                  <li>Revisar relatório simplificado de ergonomia do setor.</li>
+                  <li>Consultar base de soluções sobre acessibilidade digital.</li>
+                  <li>Solicitar assistência humanizada, se necessário.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="tab" id="tab-assistant">
+            <div class="card">
+              <h3>IA de apoio interno</h3>
+              <p class="muted">Use a IA para tirar dúvidas, entender normas internas e obter encaminhamentos.</p>
+              <div id="chat-box" class="chat-box" aria-live="polite"></div>
+              <div class="row gap top-space">
+                <input id="chat-input" type="text" placeholder="Ex.: Como solicitar adaptação ergonômica no meu setor?" />
+                <button id="send-chat" class="primary">Enviar</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab" id="tab-requests">
+            <div class="card">
+              <h3>Abrir solicitação de acessibilidade</h3>
+              <form id="request-form" class="stack">
+                <label>
+                  Tipo de demanda
+                  <select id="request-type">
+                    <option>Arquitetônica</option>
+                    <option>Comunicacional</option>
+                    <option>Tecnológica</option>
+                    <option>Transporte</option>
+                    <option>Institucional</option>
+                    <option>Atitudinal</option>
+                    <option>Ergonômica</option>
+                  </select>
+                </label>
+
+                <label>
+                  Descrição
+                  <textarea id="request-description" rows="5" placeholder="Descreva a dificuldade, barreira ou necessidade identificada."></textarea>
+                </label>
+
+                <label class="checkbox">
+                  <input type="checkbox" id="anonymous" />
+                  Quero registrar de forma anônima
+                </label>
+
+                <label class="checkbox">
+                  <input type="checkbox" id="human-support" />
+                  Desejo assistência humanizada
+                </label>
+
+                <button type="submit" class="primary">Registrar solicitação</button>
+              </form>
+              <div id="request-result" class="result-box hidden"></div>
+            </div>
+          </section>
+
+          <section class="tab" id="tab-knowledge">
+            <div class="card">
+              <h3>Demandas já resolvidas</h3>
+              <p class="muted">Base interna sem conexão externa, alimentada apenas por normas, serviços e casos já tratados pela empresa.</p>
+              <div class="knowledge-list">
+                <article>
+                  <h4>Adaptação de posto de trabalho</h4>
+                  <p>Fluxo integrado entre Ergonomia, Saúde e RH para avaliação e implementação de ajustes.</p>
+                </article>
+                <article>
+                  <h4>Leitura simplificada de relatórios complexos</h4>
+                  <p>A IA resume documentos internos em linguagem clara, objetiva e acessível.</p>
+                </article>
+                <article>
+                  <h4>Solicitação de recursos assistivos digitais</h4>
+                  <p>Encaminhamento automático para TIC com base em catálogo interno e histórico de soluções.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab" id="tab-reports">
+            <div class="grid two">
+              <article class="card">
+                <h3>Principais barreiras identificadas</h3>
+                <ul>
+                  <li>33% Tecnológicas</li>
+                  <li>24% Atitudinais</li>
+                  <li>18% Comunicacionais</li>
+                  <li>15% Arquitetônicas</li>
+                  <li>10% Outras</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>Áreas mais acionadas</h3>
+                <ul>
+                  <li>RH</li>
+                  <li>TIC</li>
+                  <li>Saúde Ocupacional</li>
+                  <li>Serviços Prediais</li>
+                </ul>
+              </article>
+            </div>
+            <article class="card">
+              <h3>Inteligência organizacional</h3>
+              <p>
+                O sistema consolida recorrências, mede resolutividade, identifica gargalos e apoia decisões preventivas para ampliar inclusão efetiva.
+              </p>
+            </article>
+          </section>
+
+          <section class="tab" id="tab-profile">
+            <div class="card">
+              <h3>Meu perfil de acessibilidade</h3>
+              <form id="profile-form" class="stack">
+                <label>
+                  Nome
+                  <input id="profile-name" type="text" />
+                </label>
+                <label>
+                  Necessidades e dificuldades do dia a dia
+                  <textarea id="profile-needs" rows="5"></textarea>
+                </label>
+                <label>
+                  Preferências de atendimento
+                  <select id="profile-preference">
+                    <option>Texto simples</option>
+                    <option>Texto + ícones</option>
+                    <option>Explicações detalhadas</option>
+                    <option>Atendimento humano prioritário</option>
+                  </select>
+                </label>
+                <button type="submit" class="primary">Salvar alterações</button>
+              </form>
+              <div id="profile-status" class="result-box hidden"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
